@@ -7,7 +7,7 @@ class MercadoBitcoinServiceFactory {
 
     fun create(): MercadoBitcoinService {
         val retrofit = Retrofit.Builder()
-            .baseUrl("https://www.mercadobitcoin.net/")
+            .baseUrl("https://api.mercadobitcoin.net/")
             .addConverterFactory(GsonConverterFactory.create())
             .build()
 

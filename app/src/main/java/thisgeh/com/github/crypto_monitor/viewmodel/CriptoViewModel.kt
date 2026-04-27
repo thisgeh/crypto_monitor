@@ -32,8 +32,8 @@ class CryptoViewModel : ViewModel() {
                 val response = service.getTicker()
 
                 if (response.isSuccessful) {
-                    response.body()?.let { tickerResponse ->
-                        _uiState.value = CryptoUiState.Success(tickerResponse)
+                    response.body()?.firstOrNull()?.let { ticker ->
+                        _uiState.value = CryptoUiState.Success(ticker)
                     } ?: run {
                         _uiState.value = CryptoUiState.Error("Resposta vazia do servidor")
                     }

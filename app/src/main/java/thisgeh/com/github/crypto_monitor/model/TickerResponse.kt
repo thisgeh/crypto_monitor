@@ -1,15 +1,25 @@
 package thisgeh.com.github.crypto_monitor.model
 
-class TickerResponse(
-    val ticker: Ticker
-)
-
-class Ticker(
+data class TickerResponse(
+    val pair: String,
     val high: String,
     val low: String,
     val vol: String,
     val last: String,
     val buy: String,
     val sell: String,
-    val date: Long
+    val date: Long,
+    val open: String
+)
+
+data class Ticker(
+    val pair: String,
+    val high: String,
+    val low: String,
+    val vol: String,
+    val last: String,
+    val buy: String,
+    val sell: String,
+    val date: Long,
+    val open: String
 )

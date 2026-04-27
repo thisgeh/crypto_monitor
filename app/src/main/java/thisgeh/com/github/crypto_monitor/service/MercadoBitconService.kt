@@ -6,6 +6,6 @@ import thisgeh.com.github.crypto_monitor.model.TickerResponse
 
 interface MercadoBitcoinService {
 
-    @GET("api/BTC/ticker/")
-    suspend fun getTicker(): Response<TickerResponse>
+    @GET("api/v4/tickers?symbols=BTC-BRL")
+    suspend fun getTicker(): Response<List<TickerResponse>>
 }

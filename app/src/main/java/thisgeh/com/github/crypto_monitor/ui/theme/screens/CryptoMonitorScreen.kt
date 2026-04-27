@@ -1,7 +1,6 @@
 package thisgeh.com.github.crypto_monitor.ui.theme.screens
 
 import androidx.compose.ui.tooling.preview.Preview
-import thisgeh.com.github.crypto_monitor.model.Ticker
 import thisgeh.com.github.crypto_monitor.ui.theme.Crypto_monitorTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
@@ -97,7 +96,6 @@ fun CryptoContent(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        // Card com informações do Bitcoin
         Card(
             modifier = Modifier
                 .fillMaxWidth()
@@ -122,8 +120,7 @@ fun CryptoContent(
 
                 Spacer(modifier = Modifier.height(16.dp))
 
-                // Valor atual
-                val lastValue = ticker.ticker.last.toDoubleOrNull()
+                val lastValue = ticker.last.toDoubleOrNull()
                 if (lastValue != null) {
                     val numberFormat = NumberFormat.getCurrencyInstance(Locale.Builder().setLanguage("pt").setRegion("BR").build())
                     Text(
@@ -136,8 +133,7 @@ fun CryptoContent(
 
                 Spacer(modifier = Modifier.height(8.dp))
 
-                // Data da cotação
-                val date = Date(ticker.ticker.date * 1000L)
+                val date = Date(ticker.date * 1000L)
                 val sdf = SimpleDateFormat("dd/MM/yyyy HH:mm:ss", Locale.getDefault())
                 Text(
                     text = "Atualizado em: ${sdf.format(date)}",
@@ -151,18 +147,17 @@ fun CryptoContent(
 
                 Spacer(modifier = Modifier.height(16.dp))
 
-                // Informações adicionais
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     InfoItem(
                         label = "Máxima",
-                        value = formatCurrency(ticker.ticker.high)
+                        value = formatCurrency(ticker.high)
                     )
                     InfoItem(
                         label = "Mínima",
-                        value = formatCurrency(ticker.ticker.low)
+                        value = formatCurrency(ticker.low)
                     )
                 }
 
@@ -174,11 +169,11 @@ fun CryptoContent(
                 ) {
                     InfoItem(
                         label = "Compra",
-                        value = formatCurrency(ticker.ticker.buy)
+                        value = formatCurrency(ticker.buy)
                     )
                     InfoItem(
                         label = "Venda",
-                        value = formatCurrency(ticker.ticker.sell)
+                        value = formatCurrency(ticker.sell)
                     )
                 }
 
@@ -186,7 +181,7 @@ fun CryptoContent(
 
                 InfoItem(
                     label = "Volume",
-                    value = ticker.ticker.vol,
+                    value = ticker.vol,
                     modifier = Modifier.fillMaxWidth()
                 )
             }
@@ -194,7 +189,6 @@ fun CryptoContent(
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        // Botão de refresh
         Button(
             onClick = onRefresh,
             modifier = Modifier
@@ -353,10 +347,6 @@ fun InitialContentPreview() {
     }
 }
 
-/**
- * Preview da tela de carregamento — estado [CryptoUiState.Loading].
- * Exibido enquanto a API está sendo consultada.
- */
 @Preview(showBackground = true, name = "Carregando")
 @Composable
 fun LoadingContentPreview() {
@@ -376,22 +366,21 @@ fun CryptoContentPreview() {
     Crypto_monitorTheme {
         CryptoContent(
             ticker = TickerResponse(
-                ticker = Ticker(
-                    high = "680000.00",
-                    low = "620000.00",
-                    vol = "12.34567",
-                    last = "650000.00",
-                    buy = "649000.00",
-                    sell = "651000.00",
-                    date = System.currentTimeMillis() / 1000L
-                )
+                pair = "BTC-BRL",
+                high = "680000.00",
+                low = "620000.00",
+                vol = "12.34567",
+                last = "650000.00",
+                buy = "649000.00",
+                sell = "651000.00",
+                date = System.currentTimeMillis() / 1000L,
+                open = "630000.00"
             ),
             onRefresh = {},
             onBack = {}
         )
     }
 }
-
 
 @Preview(showBackground = true, name = "Erro")
 @Composable
@@ -426,15 +415,15 @@ fun CryptoContentDarkPreview() {
     Crypto_monitorTheme {
         CryptoContent(
             ticker = TickerResponse(
-                ticker = Ticker(
-                    high = "680000.00",
-                    low = "620000.00",
-                    vol = "12.34567",
-                    last = "650000.00",
-                    buy = "649000.00",
-                    sell = "651000.00",
-                    date = System.currentTimeMillis() / 1000L
-                )
+                pair = "BTC-BRL",
+                high = "680000.00",
+                low = "620000.00",
+                vol = "12.34567",
+                last = "650000.00",
+                buy = "649000.00",
+                sell = "651000.00",
+                date = System.currentTimeMillis() / 1000L,
+                open = "630000.00"
             ),
             onRefresh = {},
             onBack = {}
